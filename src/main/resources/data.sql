@@ -7,3 +7,8 @@ INSERT INTO USER_ROLE (role, user_id)
 VALUES ('USER', 1),
        ('ADMIN', 2),
        ('USER', 2);
+
+INSERT INTO MEALS (name, price)
+VALUES ("Салат Техас", 350),
+        ("Стейк Огайо", 500),
+        ("Суп Минисота" 400);
