@@ -24,3 +24,4 @@ public abstract class AbstractControllerTest {
         return mockMvc.perform(builder);
     }
 }
+

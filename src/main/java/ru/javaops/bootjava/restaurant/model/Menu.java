@@ -7,21 +7,37 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
+import org.hibernate.validator.constraints.Range;
 import ru.javaops.bootjava.common.model.NamedEntity;
 
+import java.time.LocalDate;
+
 @Entity
-@Table(name = "menu")
+@Table(name = "menu",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"name", "date"}))
 @Getter
 @Setter
-@NoArgsConstructor ( access = AccessLevel.PROTECTED)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Menu extends NamedEntity {
 
+    public Menu(Integer id, String name, int price, Restaurant restaurant, LocalDate date) {
+        super(id, name);
+        this.price = price;
+        this.restaurant = restaurant;
+        this.date = date;
+    }
 
-    @JoinColumn(name = "meals_id", nullable = false)
-    @OneToOne(fetch = FetchType.LAZY)
+    @Column(name = "date", nullable = false)
     @NotNull
-    private Meal meal;
+    private LocalDate date;
+
+    @Column(name = "price", nullable = false)
+    @Range(min = 10, max = 20000)
+    private int price;
+
+    @JoinColumn(name = "restaurant_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Restaurant restaurant;
+
 
 }
